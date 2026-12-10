@@ -1,0 +1,95 @@
+AGECONTROLLER 1.0 — FINAL BUILD VALIDATION
+
+Base: v0.9b; INT09-PL and INT09-EN accepted by tester without logs.
+Build-time host tests were performed separately from Windows runtime QA.
+clang-cl x86 /W4 and lld-link: PASS, no warnings. PE32.
+Exports: SimsMod_Init, SimsMod_Games. Import: KERNEL32.GetPrivateProfileStringA.
+
+PASS: identical mechanics, IFF resources, headers and original tests; only version labels and INI comment changed.
+PASS 159 signature declarations; 146 unique addresses; 16 single-owner detours; preflight and callback ordering
+PASS native child base=9, STR14 <=17 classifier, stage/gender/skin catalog, child preview branch and guarded persistence
+PASS original Baby.iff creation node, pupate/DNA call chain, native primitive dispatcher and NeighborID output, child base age=9
+PASS native chunk 2002: faces, slot 0, label/render/write/cachesetter
+PASS native chunk 2003: rel. images, slot 2, label/render/write/cachesetter
+PASS native chunk 2004: newimage, slot 3, label/render/write/cachesetter
+PASS native chunk 2005: speech_med, slot 4, label/render/write/cachesetter
+PASS native chunk 2006: speech_large, slot 5, label/render/write/cachesetter
+PASS native chunk 2007: web_image, slot 6, label/render/write/cachesetter
+PASS native full mask 0x1f and exact 0x10 fallback comparison
+PASS dialog vtable+0xc, ctor table, native OK/Cancel call targets
+seasons: 33 actual CC patch sites; old conflicts=[('kDlgInit', 'cWinClothingChoiceDlg__Init'), ('kVitaIndex', 'cWinVitaBtnSolo__GetCurrentSuitIndex')]; new overlaps=[]; later preflight overlaps=[]; reversed-load check overlaps=[('kDlgInit', 'cWinClothingChoiceDlg__Init'), ('kVitaIndex', 'cWinVitaBtnSolo__GetCurrentSuitIndex'), ('kVitaSetPerson', 'cWinVitaBtnSolo__SetPerson')]
+visit_lots: 36 actual CC patch sites; old conflicts=[]; new overlaps=[]; later preflight overlaps=[]; reversed-load check overlaps=[]
+AgeController overlaps: [('kPump', 'kSimPump'), ('kSave', 'kNeighborhoodSave')]
+AgeController-first AE preflight overlaps: [('kPump', 'kSimPump'), ('kSetSTR', 'kStringSetter'), ('kSave', 'kNeighborhoodSave')]
+AgeController vs seasons patch overlaps: []
+AgeController vs visit_lots patch overlaps: []
+PASS static dispatch overlap audit; no runtime claim
+PASS VA=005876ac stolen=5
+PASS VA=0042db93 stolen=5
+PASS VA=0046d461 stolen=6
+PASS VA=0046dd08 stolen=10
+PASS VA=004749b7 stolen=5
+PASS VA=0045cd1f stolen=7
+PASS VA=004fc7b2 stolen=7
+PASS VA=00588907 stolen=5
+PASS VA=0045a399 stolen=6
+PASS VA=00425316 stolen=5
+PASS VA=00425ab3 stolen=6
+PASS VA=0046daf2 stolen=5
+PASS VA=005e6125 stolen=5
+PASS VA=005098c2 stolen=5
+PASS VA=00409377 stolen=6
+PASS VA=0044ae48 stolen=5
+
+16 freshly compiled C++ host test programs:
+13441 evening clock/notice policy checks passed
+PASS 10739750 baby guard assertions
+PASS cake guard: 1500471 assertions
+PASS configuration: 1337094 assertions
+PASS diagnostic guard: 8824160 assertions
+69 lifecycle data guard checks passed
+localization PASS 3589 checks, 256 language codes, 13 message keys
+72 persistent snapshot checks passed
+52 return/visit checks passed
+460 return-only checks passed
+16/16 travel age data guard cases passed
+PASS 1024519 birthday queue/identity assertions
+PASS 1763414 assertions
+PASS 2063685 assertions
+PASS 99607 persistence logic assertions
+PASS 708 portrait bitmap validation assertions
+
+IFF reconstruction tests:
+PASS diagnostic IFF: 51 resources; 50 valid map entries; 4 menu actions; 9 local BHAVs; native art OBJf restored
+PASS: 6 SPR2 frames, all 18 P/A/Z planes match source BMPs exactly; 12 DGRP views; 3 new thumbnails; 50 valid map entries; all non-graphic resources byte-identical.
+Changed: [(b'BMP_', 2002), (b'BMP_', 4002), (b'BMP_', 6002), (b'DGRP', 300), (b'PALT', 2), (b'SPR2', 300), (b'rsmp', 0)]
+SHA256: 26a557f91080edf8cabe864217ecf2d25b0e9adf86902cdab59c154668496f8f
+PASS 55 resources; 54 map entries; 6 manual actions; old action/test IDs, all graphics and physical resources byte-identical.
+PASS diagnostic: 54 map entries; all non-text resources identical; 18 explicit language groups
+PASS native manual child/adult menu gates, auto threshold, calendar IFF with preserved original behavior and two new actions, diagnostic queue/guard/write ordering
+PASS: 314 chunks; 14 modified plus rsmp; 313 map entries; GUID references {2168085099: 6, 2164748622: 5}
+Changed: [(b'OBJD', 16812), (b'OBJD', 16817), (b'CTSS', 2000), (b'TTAB', 135), (b'TTAs', 135), (b'BHAV', 4173), (b'BHAV', 4214), (b'BHAV', 4205), (b'BHAV', 4125), (b'BHAV', 4103), (b'BHAV', 4212), (b'BHAV', 4104), (b'BHAV', 4123), (b'BHAV', 4152)]
+PASS 316 resources, 315 resource-map entries; 2 marker BHAVs; verified animation success edges; TTAB unchanged
+PASS 317 resources; 316 mapped; 4 existing payloads changed; 1 new BHAV; original action and ceremony markers unchanged
+PASS cake: 316 map entries; all non-text resources identical; 18 explicit language groups
+PASS marker graph dominance, original animation slots, unchanged 310 other resource payloads, native queue/credit ordering
+
+Runtime acceptance history: INT07 configuration suite and INT08 compatibility suite accepted; INT09 PL/EN accepted by tester. Some subcases were accepted from tester confirmation rather than retained logs. Final v1.0 smoke test: PASS (see below).
+
+2f64cb25a14843afbf7ab7acaa022f79801a3de8265337b5e450901a356e5573  build/agecontroller_cc.dll
+68ed1f42b03f8a657aa858bc7eae80046ac3aad7fcdb751a123534d3632e852d  objects/AgeControllerBirthdayCake.iff
+3f0e61edd7b09dcd660824341bf6f99f319f65f1a9505a70b02e1c6d8dea237a  objects/AgeControllerDiagnostic.iff
+35f97653a8347dd81bcfbfdbcbb53f5ac9e40794cee4f37dcb96aee7484a4041  AgeController.ini
+
+RELEASE01 — runtime smoke test, 10 December 2026
+PASS: CC 2003 executable identity / FNV, v1.0 initialization and preflight.
+PASS: Seasons 33/33, Visit Lots 36/36, Eyedropper 2/2; no hook failures.
+PASS: five diagnostic increments with verified=1, including clamp to age 74.
+PASS: natural 18:00 edge; adult ages 28->29 and 74->75, verified=1.
+PASS: native old-age death confirmed at game time 18:46; recordGhost=1, rosterMember=0.
+PASS: surviving Sim age restored 27->29 twice, final active/record 29/29.
+PASS: final diagnostic read and normal process exit. Four diagnostic captures were
+rejected during the death context; subsequent read succeeded.
+No verified=0 or faulted=1 entries. No restart/readback test in this specific log.
+Previous integration and localization QA remain applicable to unchanged gameplay.
+Documentation-only repack: DLL, INI and both IFF files byte-identical to tested v1.0.

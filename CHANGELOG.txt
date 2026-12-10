@@ -1,0 +1,32 @@
+AGECONTROLLER — CHANGELOG
+
+1.0 — release packaging (10 December 2026)
+  Rebuild accepted v0.9b with v1.0 identification. No gameplay changes.
+  Standard installation includes both the diagnostic calendar and birthday cake.
+  Separate player and source archives, English documentation and checksums.
+  RELEASE01 runtime smoke test passed; credits and licensing scope clarified.
+0.9b — localization and logging
+  Central PL/EN text table, fallback localization for new strings, verbose logging
+  in both core modules. Tester-confirmed INT09-PL and INT09-EN PASS.
+0.9a — compatibility audit
+  Full preflight before patching; build/API validation; CC vanilla and combined
+  Seasons/Visit Lots runtime checks; loader rejects unrecognized PE.
+0.8a — diagnostic update
+  Decrement age by 1/10 years; simplified age message; life-stage boundaries.
+0.8 — configuration
+  INI: aging enabled, death age 40–120, last-human protection, editor and notice
+  toggles, verbose logging. Fixed 18:00, one year/day. Safe threshold reductions.
+0.7a / 0.7 — diagnostic calendar
+  Calendar graphics; read, increment by 1/10 and synchronize active/record age.
+0.6c / 0.6b / 0.6a — birthday cake
+  Dedicated object; verified ceremony bridge to native transition; persistent
+  AGC6 same-day credit; independent slice action and reduced irrelevant traces.
+0.5 series — AppearanceEditor integration
+  Native head-only editor, automatic adult and cradle entry, guarded deferred
+  apply, persistence of head string and six portraits, compatibility dispatch.
+0.4 series — aging core
+  Native growth and old-age death, residential clock, travel/visit age integrity,
+  notifications, last-human protection, no forced saves, deceased age native.
+
+Historical source diffs, development QA records and reconstruction scripts are
+included in the separate Source archive, not in the player installation.

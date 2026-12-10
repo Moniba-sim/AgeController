@@ -1,0 +1,15 @@
+build/
+*.obj
+*.dll
+*.lib
+*.exp
+*.pdb
+*.exe
+*.far
+*.iff
+*.log
+*.zip
+__pycache__/
+UserData*/
+age/include/simsmod.h
+appearance/include/simsmod.h

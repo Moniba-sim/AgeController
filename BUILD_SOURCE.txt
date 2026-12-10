@@ -1,0 +1,37 @@
+AGECONTROLLER 1.0 — SOURCE AND BUILD
+
+Windows x86 build: open an x86 Visual Studio/LLVM developer command prompt with
+clang-cl, lld-link and the Windows SDK kernel32.lib available; run build.bat.
+Output: build/agecontroller_cc.dll. No CRT; imports GetPrivateProfileStringA.
+The repository does not redistribute the upstream SimsModLoader header or IFF
+assets. Obtain the compatible loader source from its upstream repository:
+https://github.com/SimReMods/SimsModLoader
+Copy its include/simsmod.h into both age/include/ and appearance/include/ before
+compiling. The tested header SHA-256 was 3a38beb35927493718834ef48ff8bf12c2c6e0184f6519054a988aa1b8a9f1a6.
+The two tested IFF outputs may be obtained from the separate player archive if
+available and permitted, or rebuilt locally using the reference inputs and
+historical scripts described below. Place them in objects/ for verification.
+The player installation and compiled DLL are separate from the source repository.
+
+Run the C++ test programs in age/tests and appearance/tests (C++17, matching
+include directory; configuration_test also needs appearance/include). Execute
+from age/ or appearance/ respectively so relative fixtures resolve. Windows
+batch scripts in the tree are historical conveniences; all *_test.cpp files
+are the complete host suite. On Linux use g++ -std=c++17 -O2 with -Iage/include
+and -Iappearance/include. See VALIDATION.txt.
+
+The native verification/reconstruction scripts require separately supplied
+reference files, not distributed here: supported Sims.exe, Objects.far,
+BirthdayCake.far, the original age_controller_v3_fixed_push (1).iff,
+domcal_sprite_pack(1).zip and the SimsModLoader source tree. Historical comparison
+scripts also require the corresponding earlier AgeController archives; they target
+the version named in their filename. See the script usage and original QA records.
+verify_release_v10.py compares the exact v0.9b baseline to the v1.0 source; run it from any directory with the path to the v0.9b ZIP. The baseline
+ZIP is not nested inside the source archive. See CREDITS.txt for provenance.
+
+Localization: age/include/localization.h and tests/localize_objects_v09b.py.
+For new language IDs, add verified translations with the native code page,
+update CTSS/TTAs and test in-game. Recompile DLL after editing its language table.
+No external language files in this release. Other game builds require porting.
+
+Historical comparison scripts expect historical trees and reference packages; the public source snapshot intentionally omits Polish legacy README files, older diff archives and third-party assets. The release comparison script may require the full private baseline tree for an exact historical comparison.

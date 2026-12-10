@@ -1,0 +1,34 @@
+AGECONTROLLER — CREDITS / ASSET PROVENANCE
+
+AgeController and AppearanceEditor: developed with the project owner/tester
+and ChatGPT assistance for implementation, debugging and QA tooling.
+
+SimsModLoader and the optional compatible mods Seasons and Visit Lots:
+SimReMods project and contributors.
+https://github.com/SimReMods/SimsModLoader
+https://github.com/SimReMods/Seasons
+The loader and other mods are separate dependencies, not bundled.
+
+The Sims and its original code and object resources: Maxis / Electronic Arts.
+AgeController is an unofficial fan modification, not endorsed by EA.
+The birthday cake IFF is derived from the original BirthdayCake.far; original
+animations and sounds are required separately.
+
+Diagnostic calendar: based on the DOMCAL (dd_domcal) sprite resources.
+Visual design reference / inspiration: Japierpapier, Kalendarz 2027:
+https://japierpapier.pl/produkt/kalendarz-2027/
+Credit is given to the original creators and rights holders. Neither the
+DOMCAL creator's identity nor permission to redistribute the derived artwork
+has been independently verified. The reference does not imply affiliation,
+endorsement, or a license from Japierpapier.
+
+LICENSE SCOPE
+The MIT license applies only to original AgeController project code and
+associated original documentation, not third-party game resources, artwork,
+trademarks, or the SimsModLoader API header. Those remain subject to their own
+terms. The project owner does not seek exclusive control over redistribution
+of the project's own code. Attribution and any applicable third-party notices
+must be preserved. Public redistribution of the IFF files is subject to the
+applicable permissions; credits alone do not establish those permissions.
+The repository source package omits third-party IFFs and the upstream API
+header. See BUILD_SOURCE.txt for local build prerequisites.

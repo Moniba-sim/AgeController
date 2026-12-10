@@ -1,0 +1,44 @@
+AGECONTROLLER 1.0 — COMPATIBILITY / KNOWN LIMITATIONS
+
+Supported executable: The Sims Complete Collection (2003), x86.
+PE TimeDateStamp: 0x3f735f2b; CheckSum: 0x00000000; SizeOfImage: 0x0030d39e.
+Decrypted .text FNV-1a 64 (loader, relocation sites zeroed): 0x7cda537c76b3d0cc.
+Reference executable SHA-256: 6e598c22512a24659cbd0e533306abf3129733d67b1d120916b1b6b1581e29f2.
+The loader validates the build/hash; the mod requires CC, base 0x400000 and
+checks all 159 declared signatures before any patch. Do not bypass these checks.
+If patch installation itself fails after preflight, the loader does not provide
+an atomic transactional rollback. Exit the game if initialization reports failure.
+
+Runtime QA on prior identical-functionality versions:
+- CC + SimsModLoader without Seasons or Visit Lots: PASS (INT08a).
+- CC + Seasons + Visit Lots: PASS (INT08c and earlier integration tests).
+- Eyedropper and util_tatt_outofbounds_cc.dll loaded in INT08c, no hook failures;
+  not exhaustive verification of every function of those mods.
+- Unrecognized PE header rejected by SimsModLoader (INT08b). Not a direct runtime
+  test of the mod's individual signature-mismatch rejection or FNV mismatch path.
+- English and Polish UI: tester-confirmed PASS on v0.9b, no new logs provided.
+
+Preserve alphabetical load order: agecontroller_cc.dll before seasons_cc.dll.
+Reverse order can conflict with three AppearanceEditor signature checks.
+Do not run an older standalone AppearanceEditor alongside AgeController.
+all_cheats is not certified. Arbitrary third-party mods are not certified.
+Legacy Collection (Steam/EA app), other EXE builds and relocated EXEs are not
+supported. Loader compatibility does not imply mod compatibility; port separately.
+
+Gameplay limitations:
+- Aging occurs on the eligible active residential household's natural 18:00
+  clock edge, not on all households or elapsed real-world time. Loading after
+  18:00 does not retroactively age the family. No background aging on trips;
+  existing verified travel-age safeguards remain in place.
+- Only child and adult native body stages; no visual elder stage.
+- Birthday cake ceremony is native and may finish despite queue cancellation.
+- No retained age history for deceased Sims; a resurrected adult starts from
+  the native age (27) under the intended policy. No forced saves.
+- The diagnostic controller is a manual debugging aid, not required for aging.
+  Manual writes may be blocked during lifecycle or travel events, inconsistent
+  age data, or same-day cake credit. No cross-stage diagnostic changes.
+- PL/EN native text encoding; other DLL languages use EN. IFF fallback for
+  unknown language codes is game-dependent. No external language pack system.
+- No guaranteed reversible uninstall; keep backups.
+
+Final v1.0 runtime smoke test with Seasons, Visit Lots and Eyedropper: PASS.
